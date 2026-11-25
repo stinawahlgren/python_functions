@@ -7,6 +7,12 @@ from matplotlib.pyplot import subplots
 
 from .misc import get_edges
 
+def make_1d(original, shape_as):
+    """
+    Broadcast to desired dimensions and convert to 1d array
+    """
+    return xr.broadcast(original, shape_as)[0].stack(z=shape_as.dims)
+
 def has_same_coords(da1, da2):
     """
     Check if two xr.DataArrays have the same coordinates (name and values). 
