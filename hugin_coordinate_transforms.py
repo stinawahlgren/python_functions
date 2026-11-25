@@ -9,6 +9,11 @@ dvl_up_calib_Ran = {'roll' : -0.1492,
                     'pitch': -0.3491,
                     'yaw'  : -0.4857}
 
+dvl_down_calib_Ran = {'roll' : +0.0990,
+                      'pitch': +0.0463,
+                      'yaw'  : +0.1701}
+
+
 def auv2enu(ds, heading_var='auv_heading', pitch_var='auv_pitch', roll_var='auv_roll'):
     '''
     Computes the transformation matrix to go from the AUV frame ('fa', 'ps', 'vert'),
@@ -66,6 +71,16 @@ def inst_dvl_up2auv(expedition = 'ANA14B'):
                           coords = {'auv' : ['fa', 'ps', 'vert'],
                                     'dvl' : ['X', 'Y', 'Z']}
                          ).rename('inst_dvl2auv')
+
+def inst_dvl_down2auv(expedition = 'ANA14B'):
+
+    if expedition in ['NBP22', 'ANA14B']:
+        calib = dvl_down_calib_Ran
+
+    return  DataArray(R_calib(calib),
+                      coords = {'auv' : ['fa', 'ps', 'vert'],
+                                'dvl' : ['X', 'Y', 'Z']}
+                      ).rename('inst_dvl2auv')
 
 def inst_adcp2auv(expedition = 'ANA14B'):
     
